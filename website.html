@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<center>
+    <body>
+    <div class="container">
+        <header>
+            <h1>Event Registration Portal</h1>
+            <nav>
+                <button class="nav-btn active" onclick="showRegistration()">Register</button>
+                <button class="nav-btn" onclick="showAdmin()">Admin Dashboard</button>
+            </nav>
+        </header>
+
+        <!-- Registration Form Section -->
+        <section id="registration-section" class="section active">
+            <div class="form-container">
+                <h2>Register for Event/Workshop</h2>
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact">Contact Number *</label>
+                        <input type="tel" id="contact" name="contact" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event">Select Event/Workshop *</label>
+                        <select id="event" name="event" required>
+                            <option value="">Choose an event...</option>
+                            <option value="Web Development Workshop">Web Development Workshop</option>
+                            <option value="Data Science Bootcamp">Data Science Bootcamp</option>
+                            <option value="UI/UX Design Masterclass">UI/UX Design Masterclass</option>
+                            <option value="Digital Marketing Summit">Digital Marketing Summit</option>
+                            <option value="Cloud Computing Conference">Cloud Computing Conference</option>
+                            <option value="AI & Machine Learning Workshop">AI & Machine Learning Workshop</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Register Now</button>
+                </form>
+                <div id="success-message" class="success-message"></div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin-section" class="section">
+            <div class="admin-container">
+                <h2>Admin Dashboard</h2>
+                
+                <div class="admin-controls">
+                    <div class="search-filter-container">
+                        <input type="text" id="search-input" placeholder="Search by name, email, or contact..." class="search-input">
+                        <select id="filter-event" class="filter-select">
+                            <option value="">All Events</option>
+                            <option value="Web Development Workshop">Web Development Workshop</option>
+                            <option value="Data Science Bootcamp">Data Science Bootcamp</option>
+                            <option value="UI/UX Design Masterclass">UI/UX Design Masterclass</option>
+                            <option value="Digital Marketing Summit">Digital Marketing Summit</option>
+                            <option value="Cloud Computing Conference">Cloud Computing Conference</option>
+                            <option value="AI & Machine Learning Workshop">AI & Machine Learning Workshop</option>
+                        </select>
+                        <button onclick="clearFilters()" class="clear-btn">Clear Filters</button>
+                    </div>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Registrations</span>
+                            <span class="stat-value" id="total-count">0</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Filtered Results</span>
+                            <span class="stat-value" id="filtered-count">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="participants-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th>Event</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="participants-tbody">
+                            <tr>
+                                <td colspan="7" class="no-data">No registrations yet. Participants will appear here.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</center>
+</html>
